@@ -1,0 +1,25 @@
+# 01 - Metasploitable 2 Full Network & Service Assessment
+
+**Target IP:** `192.168.56.101`  
+**Attacker IP:** `192.168.56.102` (Kali Linux)  
+**Scope:** Reconnaissance, Service Enumeration, Exploitation, Cleartext Credential Attacks, and Remediation.
+
+---
+
+## 1. Reconnaissance & Service Enumeration
+Initial TCP SYN and service version detection scan performed with Nmap (`scans/scan1.nmap`):
+- `21/tcp` - `vsftpd 2.3.4`
+- `22/tcp` - `OpenSSH 4.7p1 Debian 8ubuntu1`
+- `23/tcp` - `Linux telnetd`
+- `139/445/tcp` - `Samba smbd 3.0.20-Debian`
+- `1524/tcp` - `ingreslock` (Root Bindshell)
+
+## 2. Exploitation & Root Access Vectors
+- **Bindshell (Port 1524):** Unauthenticated root shell (`uid=0(root)`).
+- **vsftpd 2.3.4 Backdoor (Port 21 / CVE-2011-2523):** Root shell access via `exploit/unix/ftp/vsftpd_234_backdoor`.
+- **Samba usermap_script (Ports 139/445 / CVE-2007-2447):** Remote command execution as `root` via `exploit/multi/samba/usermap_script`.
+
+## 3. Cleartext Authentication & Brute-Force Analysis
+- **Telnet (Port 23):** Manual login verified with `msfadmin:msfadmin`; observed reverse-DNS latency and ASCII banner parsing behavior in Hydra.
+- **SSH (Port 22):** `OpenSSH 4.7p1` rejected modern MAC algorithms (`kex error: no match for method mac algo`).
+- **FTP (Port 21):** Hydra brute-force recovered `msfadmin:msfadmin` in 8 seconds.
