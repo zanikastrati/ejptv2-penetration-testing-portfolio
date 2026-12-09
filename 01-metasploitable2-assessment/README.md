@@ -23,3 +23,8 @@ Initial TCP SYN and service version detection scan performed with Nmap (`scans/s
 - **Telnet (Port 23):** Manual login verified with `msfadmin:msfadmin`; observed reverse-DNS latency and ASCII banner parsing behavior in Hydra.
 - **SSH (Port 22):** `OpenSSH 4.7p1` rejected modern MAC algorithms (`kex error: no match for method mac algo`).
 - **FTP (Port 21):** Hydra brute-force recovered `msfadmin:msfadmin` in 8 seconds.
+
+## 1A. SMB Enumeration (Ports 139/445)
+- **Null / Anonymous Session:** Allowed (`Anonymous login successful`), exposing workgroup `WORKGROUP` on `METASPLOITABLE` (`Samba 3.0.20-Debian`).
+- **Shares Discovered:** `print$`, `tmp` (`oh noes!`), `opt`, `IPC$`, `ADMIN$`.
+- **User Enumeration:** Extracted system and user accounts via `enum4linux` (including `msfadmin`, `user`, `service`, `www-data`, `mysql`, `postgres`, `tomcat55`).
