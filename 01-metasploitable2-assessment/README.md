@@ -41,3 +41,7 @@ Initial TCP SYN and service version detection scan performed with Nmap (`scans/s
 - **NFS Misconfiguration (`/etc/exports`):** Root `/` exported with `*(rw,sync,no_root_squash,no_subtree_check)`.
 - **Credential & Artifact Sources:** Extracted `$1$` MD5-crypt shadow hashes for local accounts; identified `/home/msfadmin/.mysql_history`, `/home/msfadmin/.ssh`, `/root/.ssh`, `/root/.vnc`, and `/root/reset_logs.sh`.
 - **Running Daemons:** `sshd`, `mysqld`, `postgresql` (8.3), `smbd`, `jsvc` (`tomcat55`), and `apache2` (`www-data`).
+
+## 5. Web Application Assessment & Method Verification (Port 80)
+- **WebDAV (`/dav/`):** `OPTIONS` exposed DAV methods (`PROPFIND`, `COPY`, `MOVE`, `LOCK`, `UNLOCK`, `DELETE`, `POST`); `PROPFIND` returned `207 Multi-Status` on `/dav/`.
+- **Exposed Web Targets:** Verified `phpinfo.php` (`200`), `/mutillidae/` (`200`), `/phpMyAdmin/` (`200`), `/twiki/` (`200`), and `/dvwa/` (`302` redirect to `login.php`).
