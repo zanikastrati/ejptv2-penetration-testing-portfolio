@@ -28,3 +28,10 @@ Initial TCP SYN and service version detection scan performed with Nmap (`scans/s
 - **Null / Anonymous Session:** Allowed (`Anonymous login successful`), exposing workgroup `WORKGROUP` on `METASPLOITABLE` (`Samba 3.0.20-Debian`).
 - **Shares Discovered:** `print$`, `tmp` (`oh noes!`), `opt`, `IPC$`, `ADMIN$`.
 - **User Enumeration:** Extracted system and user accounts via `enum4linux` (including `msfadmin`, `user`, `service`, `www-data`, `mysql`, `postgres`, `tomcat55`).
+
+## 1B. NFS & RPC Enumeration (Ports 111 / 2049)
+- **NFS Exports:** Root filesystem `/` exported with wildcard `*` (`showmount -e`), alongside RPC services (`portmapper`, `nfs`, `mountd`, `nlockmgr`, `status`).
+
+## 1C. HTTP & Web Enumeration (Port 80)
+- **Stack:** `Apache/2.2.8 (Ubuntu) DAV/2` with `PHP/5.2.4-2ubuntu5.10` and `WebDAV/2`.
+- **Discovered Paths & Apps:** `/twiki/`, `/phpMyAdmin/`, `/mutillidae/`, `/dvwa/`, `/dav/`, `/test/`, `phpinfo.php` (200), and `cgi-bin/` (403).
