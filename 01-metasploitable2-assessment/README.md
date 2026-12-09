@@ -35,3 +35,9 @@ Initial TCP SYN and service version detection scan performed with Nmap (`scans/s
 ## 1C. HTTP & Web Enumeration (Port 80)
 - **Stack:** `Apache/2.2.8 (Ubuntu) DAV/2` with `PHP/5.2.4-2ubuntu5.10` and `WebDAV/2`.
 - **Discovered Paths & Apps:** `/twiki/`, `/phpMyAdmin/`, `/mutillidae/`, `/dvwa/`, `/dav/`, `/test/`, `phpinfo.php` (200), and `cgi-bin/` (403).
+
+## 4. Host Post-Exploitation & Auditing Findings (Root Shell via 1524/tcp)
+- **System & Privilege Context:** Direct `uid=0(root)` access on `Linux metasploitable 2.6.24-16-server` (`i686`); interactive login users include `root`, `msfadmin`, `postgres`, `user`, and `service`.
+- **NFS Misconfiguration (`/etc/exports`):** Root `/` exported with `*(rw,sync,no_root_squash,no_subtree_check)`.
+- **Credential & Artifact Sources:** Extracted `$1$` MD5-crypt shadow hashes for local accounts; identified `/home/msfadmin/.mysql_history`, `/home/msfadmin/.ssh`, `/root/.ssh`, `/root/.vnc`, and `/root/reset_logs.sh`.
+- **Running Daemons:** `sshd`, `mysqld`, `postgresql` (8.3), `smbd`, `jsvc` (`tomcat55`), and `apache2` (`www-data`).
