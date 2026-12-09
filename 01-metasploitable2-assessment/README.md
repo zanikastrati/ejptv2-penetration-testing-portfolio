@@ -45,3 +45,9 @@ Initial TCP SYN and service version detection scan performed with Nmap (`scans/s
 ## 5. Web Application Assessment & Method Verification (Port 80)
 - **WebDAV (`/dav/`):** `OPTIONS` exposed DAV methods (`PROPFIND`, `COPY`, `MOVE`, `LOCK`, `UNLOCK`, `DELETE`, `POST`); `PROPFIND` returned `207 Multi-Status` on `/dav/`.
 - **Exposed Web Targets:** Verified `phpinfo.php` (`200`), `/mutillidae/` (`200`), `/phpMyAdmin/` (`200`), `/twiki/` (`200`), and `/dvwa/` (`302` redirect to `login.php`).
+
+## 6. DVWA Web Application Testing (Security Level: Low)
+- **Authentication & Session:** Authenticated as `admin` (`POST /dvwa/login.php` -> `302` to `index.php`) and switched session to `security=low`.
+- **SQL Injection (`/dvwa/vulnerabilities/sqli/`):** Confirmed `UNION`-based injection in `id` returning database user `root@localhost`.
+- **OS Command Injection (`/dvwa/vulnerabilities/exec/`):** Confirmed command chaining (`&& id`) in `ip` executing as `uid=33(www-data)` with `PHPIDS` disabled.
+- **Reflected XSS (`/dvwa/vulnerabilities/xss_r/`):** Confirmed unescaped reflection of `<script>alert(1)</script>` via the `name` parameter.
