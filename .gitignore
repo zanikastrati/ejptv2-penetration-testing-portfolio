@@ -1,0 +1,6 @@
+Master_CyberLab_State.txt
+*.tmp
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
